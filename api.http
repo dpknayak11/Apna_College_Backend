@@ -1,0 +1,141 @@
+@baseUrl = http://localhost:5000/api
+@contentType = application/json
+
+# Your JWT token (RAW token only — NO quotes, NO Bearer prefix)
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTM4NmQwOWMwNDBjNTg0OTRmNDJkODgiLCJpYXQiOjE3NjUzMDcyMjEsImV4cCI6MTc5Njg0MzIyMX0.pTpLFsK-80wdNgaZAyu6ZfP5OwpfGnBuKrHnWJnZQSY
+
+###
+### AUTHENTICATION ENDPOINTS
+###
+
+### Register User
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "Test User",
+  "email": "testuser@gmail.com",
+  "password": "112233"
+}
+
+###
+
+### Login User
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "testuser@gmail.com",
+  "password": "112233"
+}
+
+###
+
+### Get User Profile (Requires Token)
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+
+###
+### PROBLEMS ENDPOINTS
+###
+
+### Get All Problems (Public)
+GET {{baseUrl}}/problems
+Content-Type: {{contentType}}
+
+###
+### SAMPLE TEST DATA - Alternative Bulk Upload
+### Use this to upload DSA problems in bulk
+POST {{baseUrl}}/problems/bulk/upload
+Authorization: Bearer YOUR_TOKEN_HERE
+Content-Type: {{contentType}}
+
+{
+  "problems": [
+    {
+      "topic": "Recursion",
+      "subtopic": "Factorial",
+      "level_indicator": "Easy",
+      "article": "https://example.com/recursion-factorial",
+      "youtube": "https://youtube.com/watch?v=...",
+      "leetcode": "https://leetcode.com/problems/factorial/"
+    },
+    {
+      "topic": "Recursion",
+      "subtopic": "Power",
+      "level_indicator": "Easy",
+      "article": "https://example.com/power",
+      "youtube": "",
+      "leetcode": ""
+    },
+    {
+      "topic": "Backtracking",
+      "subtopic": "N-Queens",
+      "level_indicator": "Hard",
+      "article": "https://example.com/nqueens",
+      "youtube": "https://youtube.com/watch?v=...",
+      "leetcode": "https://leetcode.com/problems/n-queens/"
+    }
+  ]
+}
+
+###
+### ATTEMPTS ENDPOINTS
+###
+
+### Get All Attempts for Current User (Requires Token)
+GET {{baseUrl}}/attempts
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+###
+### Get Single Attempt by ID (Requires Token)
+POST {{baseUrl}}/attempts/get
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "attemptId": "ATTEMPT_ID_HERE"
+}
+
+###
+### Create or Update Attempt (Requires Token)
+### If attempt for this problem already exists for user, it will be UPDATED
+### Otherwise, a new attempt will be CREATED
+POST {{baseUrl}}/attempts/create-update
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "problemId": "693853966781166007dbbb57",
+  "status": true
+}
+
+###
+### Example: Mark Problem as Solved
+GET {{baseUrl}}/attempts/all-prograss
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+
+###
+### Example: Mark Problem as Unsolved
+POST {{baseUrl}}/attempts/create-update
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "problemId": "69386d09c040c58494f42d88",
+  "status": false
+}
+
+###
+### NOTES:
+### 1. Replace YOUR_TOKEN_HERE with actual JWT token from login response
+### 2. Replace ATTEMPT_ID_HERE with actual attempt ID
+### 3. Replace PROBLEM_ID_HERE with actual problem ID
+### 4. status: true = Solved, false = Unsolved
+### 5. GET /attempts returns all attempts for the current user
+### 6. POST /attempts/create-update creates new attempt or updates existing one
